@@ -34,7 +34,7 @@ Step-by-step instructions and costs: [Website setup guide](https://claude.ai/art
 - [ ] Embed the newsletter signup form directly instead of linking out
 - [ ] Embed the booking calendar on the page
 - [x] Social share image (Open Graph) so links look good on LinkedIn
-- [ ] Add Local AI Assistant to `work` in `site.ts` once its security check passes on `main`
+- [x] Add Local AI Assistant to `work` in `site.ts` once its security check passes on `main`
 - [ ] Add a Studio Instagram link once the account exists
 - [ ] Privacy-friendly analytics (e.g. Plausible, Umami or Cloudflare Web Analytics)
 - [ ] Blog or notes section hosted on the site itself, cross-posted to Medium with canonical links

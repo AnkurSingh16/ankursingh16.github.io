@@ -9,7 +9,7 @@ describe('Work', () => {
   it('shows each project and channel with its links', () => {
     render(<Work items={site.work} />);
     const game = screen.getByRole('article', { name: 'Oi! My Lunch' });
-    expect(within(game).getByRole('link', { name: 'Play the game' })).toHaveAttribute(
+    expect(within(game).getByRole('link', { name: 'Play the game: Oi! My Lunch' })).toHaveAttribute(
       'href',
       'https://ankursingh16.github.io/oi-my-lunch/',
     );
@@ -17,6 +17,12 @@ describe('Work', () => {
     expect(within(elsemetric).getByText('Creator')).toBeInTheDocument();
     expect(within(elsemetric).getByRole('link', { name: 'Watch on YouTube: Elsemetric' })).toBeInTheDocument();
     expect(within(elsemetric).getByRole('link', { name: 'Follow on Instagram: Elsemetric' })).toBeInTheDocument();
+  });
+
+  it('gives every link its own name, so two "See the code" links can be told apart', () => {
+    render(<Work items={site.work} />);
+    const names = screen.getAllByRole('link').map((link) => link.getAttribute('aria-label') ?? link.textContent);
+    expect(new Set(names).size).toBe(names.length);
   });
 
   it('hides the section and its nav link while there is nothing in it', () => {
