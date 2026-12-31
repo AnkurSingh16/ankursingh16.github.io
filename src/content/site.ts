@@ -20,6 +20,18 @@ export const site: SiteContent = {
     "Alongside my career in engineering leadership, I take on a small number of engagements: fractional leadership and software delivery for small businesses, and mentoring and interview preparation for engineers at every level.",
   ],
 
+  // Same facts as the TPG Telecom highlights below. Keep the two in step.
+  results: {
+    statement:
+      "Production incidents went from more than 50 a month to near zero.",
+    before: 50,
+    context: "With the teams I led at TPG Telecom",
+    others: [
+      "25+ engineers led across 15 digital and identity platforms",
+      "US$600K delivered in vendor savings",
+    ],
+  },
+
   offers: [
     {
       id: "fractional",
@@ -94,6 +106,87 @@ export const site: SiteContent = {
       topic: "Interview preparation",
       bookingUrl:
         "https://cal.com/ankur-pawar-hqweow/interview-preparation-gst",
+    },
+  ],
+
+  // Clips are silent excerpts of the real thing; how to replace them is in README.md.
+  work: [
+    {
+      id: "oi-my-lunch",
+      kind: "project",
+      title: "Oi! My Lunch",
+      description:
+        "An ibis has stolen your lunch, and it's getting away down the train line. Chase it across a cartoon Sydney: switch tracks, jump, slide and run along the roofs. It plays in the browser, with nothing to install, and the code is open source.",
+      links: [
+        {
+          label: "Play the game",
+          url: "https://ankursingh16.github.io/oi-my-lunch/",
+        },
+        {
+          label: "See the code on GitHub",
+          url: "https://github.com/AnkurSingh16/oi-my-lunch",
+        },
+      ],
+      clip: {
+        src: `${import.meta.env.BASE_URL}media/oi-my-lunch.mp4`,
+        poster: `${import.meta.env.BASE_URL}media/oi-my-lunch.jpg`,
+        width: 540,
+        height: 960,
+        description:
+          "Gameplay from Oi! My Lunch: a runner in a straw hat dodges trains and collects coins behind an ibis",
+        caption: "All four lines, played by the game's own autopilot",
+      },
+    },
+    {
+      id: "studio",
+      kind: "channel",
+      title: "Ankur Pawar Studio",
+      description:
+        "AI and software, explained by an engineering leader. For founders, technology leaders and engineers.",
+      links: [
+        {
+          label: "Watch on YouTube",
+          url: "https://www.youtube.com/@AnkurPawarStudio",
+        },
+      ],
+      clip: {
+        src: `${import.meta.env.BASE_URL}media/ankur-pawar-studio.mp4`,
+        poster: `${import.meta.env.BASE_URL}media/ankur-pawar-studio.jpg`,
+        width: 1280,
+        height: 720,
+        description:
+          "An animated Ankur beside a tabletop model of a software system",
+        caption:
+          "When AI Can Do the Research, What Is an Engineering Leader For?",
+        captionUrl: "https://www.youtube.com/watch?v=R157YkVSfuI",
+      },
+    },
+    {
+      id: "elsemetric",
+      kind: "channel",
+      title: "Elsemetric",
+      role: "Creator",
+      description:
+        "The stories behind the numbers: documentaries on hidden costs, economics and business strategy.",
+      links: [
+        {
+          label: "Watch on YouTube",
+          url: "https://www.youtube.com/@elsemetric",
+        },
+        {
+          label: "Follow on Instagram",
+          url: "https://www.instagram.com/elsemetric_official/",
+        },
+      ],
+      clip: {
+        src: `${import.meta.env.BASE_URL}media/elsemetric.mp4`,
+        poster: `${import.meta.env.BASE_URL}media/elsemetric.jpg`,
+        width: 1280,
+        height: 720,
+        description: "A turning globe with India picked out in orange",
+        caption: "Why Is Europe a Continent, but India Isn't?",
+        captionUrl: "https://www.youtube.com/watch?v=sMWzZg4YLsU",
+      },
     },
   ],
 
@@ -311,6 +404,7 @@ export const site: SiteContent = {
     medium: "https://medium.com/@ankursingh2k14",
     github: "https://github.com/AnkurSingh16",
     credly: "https://www.credly.com/users/ankur-mahendrasingh-pawar",
+    youtube: "https://www.youtube.com/@AnkurPawarStudio",
     email: null, // TODO(domain): e.g. 'hello@ankurpawar.com'
   },
 

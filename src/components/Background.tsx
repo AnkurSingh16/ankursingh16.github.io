@@ -16,14 +16,14 @@ export default function Background({ career, roles, education, quotes }: Backgro
           <div className="career-summary">
             <p>{career.summary}</p>
             {career.teamsLed.length > 0 && (
-              <>
+              <div>
                 <p className="teams-led-title">Teams led</p>
                 <ul className="teams-led">
                   {career.teamsLed.map((team) => (
                     <li key={team}>{team}</li>
                   ))}
                 </ul>
-              </>
+              </div>
             )}
           </div>
         )}
@@ -64,16 +64,18 @@ export default function Background({ career, roles, education, quotes }: Backgro
         {quotes.length > 0 && (
           <div className="quotes">
             <h3 className="quotes-title">What colleagues and clients say</h3>
-            {quotes.map((quote) => (
-              <figure key={quote.name}>
-                <blockquote>
-                  <p>{quote.text}</p>
-                </blockquote>
-                <figcaption>
-                  {quote.name}, {quote.role}
-                </figcaption>
-              </figure>
-            ))}
+            <div className="quote-list">
+              {quotes.map((quote) => (
+                <figure key={quote.name}>
+                  <blockquote>
+                    <p>{quote.text}</p>
+                  </blockquote>
+                  <figcaption>
+                    {quote.name}, {quote.role}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         )}
       </div>

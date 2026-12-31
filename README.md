@@ -44,6 +44,16 @@ Open **http://localhost:5173**. The page reloads as you save files. Stop it with
 | `npm run preview` | Serves the built site at http://localhost:4173 to check it before pushing |
 | `npm run check` | Type-check, test and build: exactly what CI runs |
 
+## Clips in "Things I make"
+
+Each project or channel in `work` (`src/content/site.ts`) has a silent MP4 and a JPG still in `public/media/`. They play only while on screen, and wait for a click if the visitor prefers less motion. To replace one, export 7 to 12 seconds and keep it under about 1.5 MB:
+
+```bash
+ffmpeg -ss 21 -t 7 -i film.mp4 -an -map_metadata -1 -vf "scale=1280:720,format=yuv420p" -c:v libx264 -crf 27 -preset slow -movflags +faststart public/media/name.mp4
+```
+
+The game footage was recorded from the real game, played by its built-in autopilot. Use only footage you own.
+
 ## Where things live
 
 ```

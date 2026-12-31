@@ -3,7 +3,9 @@ import { site } from "./content/site";
 import { TOPICS, type SiteContent, type Topic } from "./content/types";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import Results from "./components/Results";
 import Offers from "./components/Offers";
+import Work from "./components/Work";
 import Background from "./components/Background";
 import Skills from "./components/Skills";
 import Writing from "./components/Writing";
@@ -26,7 +28,11 @@ export default function App({ content = site }: AppProps) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header name={content.name} showWork={enabledOffers.length > 0} />
+      <Header
+        name={content.name}
+        showWork={enabledOffers.length > 0}
+        showMake={content.work.length > 0}
+      />
       <main id="main">
         <Hero
           headline={content.headline}
@@ -35,9 +41,11 @@ export default function App({ content = site }: AppProps) {
           location={content.location}
           showNewsletterLink={hasNewsletter}
         />
+        {content.results && <Results results={content.results} />}
         {enabledOffers.length > 0 && (
           <Offers offers={enabledOffers} onSelectTopic={setTopic} />
         )}
+        {content.work.length > 0 && <Work items={content.work} />}
         <Background
           career={content.career}
           roles={content.roles}

@@ -8,7 +8,8 @@ You rarely need to search the repo. The layout is fixed:
 
 - `src/content/site.ts`: every word, link, price and feature switch. Most requests are edits here only.
 - `src/content/types.ts`: the content's types. Change it first when adding a field.
-- `src/components/<Section>.tsx` + `<Section>.test.tsx`: one per page section (Header, Hero, Offers, Background, Writing, Contact, ContactForm, Footer).
+- `src/components/<Section>.tsx` + `<Section>.test.tsx`: one per page section (Header, Hero, Results, Offers, Work, Background, Skills, Writing, Contact, ContactForm, Footer), plus ClipPlayer for the looping clips.
+- `public/media/`: clips for the Work section. After changing `site.ts`, run `npm run knowledge` (a test checks it).
 - `src/lib/contact.ts`: contact form validation and sending.
 - `src/styles/global.css`: all styles; tokens are CSS variables at the top.
 - `TODO.md`: open decisions and planned features.

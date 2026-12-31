@@ -40,6 +40,13 @@ export default function Contact({ links, formEndpoint, topic, onTopicChange }: C
                 </a>
               </li>
             )}
+            {links.youtube && (
+              <li>
+                <a href={links.youtube} target="_blank" rel="noopener noreferrer">
+                  YouTube
+                </a>
+              </li>
+            )}
             {links.github && (
               <li>
                 <a href={links.github} target="_blank" rel="noopener noreferrer">

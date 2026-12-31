@@ -86,6 +86,44 @@ export interface Photo {
   alt: string;
 }
 
+/** A short, silent, looping clip with a still image to show before it plays. */
+export interface Clip {
+  /** MP4 (H.264) under public/media. */
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  /** What the clip shows, for people who can't see it. */
+  description: string;
+  /** Shown under the clip. */
+  caption: string;
+  /** The film the clip is from; makes the caption a link. */
+  captionUrl?: string;
+}
+
+/** A project or channel in the "Things I make" section. */
+export interface Work {
+  id: string;
+  kind: 'project' | 'channel';
+  title: string;
+  /** What I am to it, when the name alone doesn't say, e.g. "Creator". */
+  role?: string;
+  description: string;
+  /** The first link is the main one. */
+  links: { label: string; url: string }[];
+  clip: Clip;
+}
+
+/** One measured result, drawn as marks that go out, plus supporting facts. */
+export interface Results {
+  statement: string;
+  /** How many marks to draw: the "before" number in the statement. */
+  before: number;
+  /** Where it happened. */
+  context: string;
+  others: string[];
+}
+
 /** The public career summary shown above the experience list. */
 export interface Career {
   summary: string;
@@ -99,7 +137,10 @@ export interface SiteContent {
   photo: Photo | null;
   headline: string;
   intro: string[];
+  results: Results | null;
   offers: Offer[];
+  /** Projects and channels. The section stays hidden while empty. */
+  work: Work[];
   career: Career;
   roles: Role[];
   education: Education[];
@@ -114,6 +155,7 @@ export interface SiteContent {
     medium: string;
     github: string | null;
     credly: string | null;
+    youtube: string | null;
     /** null until domain email is set up. */
     email: string | null;
   };
