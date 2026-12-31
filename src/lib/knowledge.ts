@@ -118,6 +118,20 @@ function mentoringFile(site: SiteContent): string {
   return titled('Mentoring', offers.length === 0 ? [] : offers.map(offerSection));
 }
 
+function workFile(site: SiteContent): string {
+  return titled(
+    'Things I make',
+    site.work.map((item) =>
+      [
+        `## ${item.title}`,
+        ...(item.role ? [`${item.role} of ${item.title}.`] : []),
+        item.description,
+        bullets(item.links.map((link) => `${link.label}: ${link.url}`)),
+      ].join('\n\n'),
+    ),
+  );
+}
+
 function writingFile(site: SiteContent): string {
   const sections = [`Articles are published on Medium: ${site.links.medium}`];
   if (site.articles.length > 0) {
@@ -144,6 +158,7 @@ function contactFile(site: SiteContent): string {
     `Medium: ${site.links.medium}`,
     site.links.github !== null ? `GitHub: ${site.links.github}` : null,
     site.links.credly !== null ? `Credly: ${site.links.credly}` : null,
+    site.links.youtube !== null ? `YouTube: ${site.links.youtube}` : null,
   ].filter((line): line is string => line !== null);
   return titled('Contact', [
     `The fastest way to start a conversation is the contact form at ${SITE_URL}/#contact.`,
@@ -161,6 +176,7 @@ export function buildKnowledge(site: SiteContent): Knowledge {
     { path: 'career.md', content: careerFile(site) },
     { path: 'services.md', content: servicesFile(site) },
     { path: 'mentoring.md', content: mentoringFile(site) },
+    ...(site.work.length > 0 ? [{ path: 'work.md', content: workFile(site) }] : []),
     { path: 'writing.md', content: writingFile(site) },
     { path: 'contact.md', content: contactFile(site) },
   ];

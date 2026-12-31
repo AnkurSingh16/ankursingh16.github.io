@@ -42,6 +42,13 @@ describe('knowledge files', () => {
     expect(content('mentoring.md')).toContain('## Interview preparation');
   });
 
+  it('lists projects and channels, and drops the file when there are none', () => {
+    const work = buildKnowledge(site).files.find((file) => file.path === 'work.md')?.content ?? '';
+    expect(work).toContain('## Oi! My Lunch');
+    expect(work).toContain('Creator of Elsemetric.');
+    expect(buildKnowledge({ ...site, work: [] }).files.map((file) => file.path)).not.toContain('work.md');
+  });
+
   it('never mentions pay, redundancy, current employment or a job search', () => {
     const forbidden =
       /salary|redundan|job search|job-hunting|looking for (a )?(new )?(role|job|work)|open to (work|opportunities)|notice period|currently employed|current employer|unemployed|between roles/i;

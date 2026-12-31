@@ -24,7 +24,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -81,10 +81,12 @@ h3 { font-weight: 700; font-size: 28px; line-height: 1.2; }
 .text-link { font-family: var(--font-head); font-size: 17px; padding: 12px 8px; }
 
 /* Header */
+.site-header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .site-header .wrap {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 20px; padding-top: 28px; padding-bottom: 28px;
+  gap: 0 20px; padding-top: 14px; padding-bottom: 14px;
 }
+.menu-button { display: none; }
 .wordmark { font-family: var(--font-head); font-weight: 700; font-size: 22px; color: var(--ink); text-decoration: none; }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-family: var(--font-head); font-size: 16px; }
 .site-nav a:not(.btn) { color: var(--ink); text-decoration: none; }
@@ -92,8 +94,8 @@ h3 { font-weight: 700; font-size: 28px; line-height: 1.2; }
 
 /* Hero */
 .hero .wrap {
-  display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-end;
-  padding-top: 72px; padding-bottom: 104px;
+  display: flex; flex-wrap: wrap; gap: 64px; align-items: center;
+  padding-top: 72px; padding-bottom: 88px;
 }
 .hero-text { flex: 1 1 540px; min-width: 0; }
 .hero h1 {
@@ -103,7 +105,7 @@ h3 { font-weight: 700; font-size: 28px; line-height: 1.2; }
 .hero p { font-size: 20px; color: var(--ink-soft); max-width: 34em; margin: 0 0 20px; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 40px; }
 .hero figure { flex: 1 1 340px; min-width: 0; margin: 0; }
-.hero figure img { width: 100%; height: 460px; object-fit: cover; object-position: 50% 20%; border-radius: 4px; background: var(--tint); }
+.hero figure img { width: 100%; height: 540px; object-fit: cover; object-position: 50% 20%; border-radius: 4px; background: var(--tint); }
 .hero figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
 
 /* Offers */
@@ -117,7 +119,7 @@ h3 { font-weight: 700; font-size: 28px; line-height: 1.2; }
 .offer:last-of-type { border-bottom: 1px solid var(--rule-strong); }
 .offer-head { flex: 1 1 240px; min-width: 0; }
 .offer-head p { margin: 8px 0 0; font-size: 16px; color: var(--muted); }
-.offer ul { flex: 2 1 380px; min-width: 0; margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.offer ul { flex: 2 1 380px; min-width: 0; margin: 0; padding-left: 20px; display: grid; gap: 8px; align-content: start; }
 .offer-cta { flex: 0 1 230px; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .offer-cta p { margin: 0; font-size: 16px; color: var(--muted); }
 
@@ -133,7 +135,7 @@ h3 { font-weight: 700; font-size: 28px; line-height: 1.2; }
 .role-title { margin: 0 0 12px; font-size: 16px; color: var(--muted); }
 .role-body p:last-child { margin: 0; max-width: 36em; }
 
-.quotes { margin-top: 80px; display: grid; gap: 56px; }
+.quotes { margin-top: 80px; display: grid; gap: 40px; }
 .quotes blockquote { margin: 0; max-width: 40em; }
 .quotes blockquote p { margin: 0 0 16px; font-size: 26px; line-height: 1.45; color: var(--ink-soft); }
 .quotes footer { font-family: var(--font-head); font-size: 16px; color: var(--muted); }
@@ -192,9 +194,17 @@ h3 { font-weight: 700; font-size: 28px; line-height: 1.2; }
   .hero .wrap { padding-top: 32px; padding-bottom: 64px; gap: 40px; }
   .hero p { font-size: 18px; }
   .hero figure img { height: 360px; }
-  .site-nav { gap: 16px 20px; }
-  .quotes blockquote p { font-size: 21px; }
-}
+  .site-header .wrap { padding-top: 10px; padding-bottom: 10px; }
+  .menu-button {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+    background: transparent; border: 1.5px solid var(--ink); border-radius: var(--radius);
+    font-family: var(--font-head); font-weight: 600; font-size: 16px; color: var(--ink); cursor: pointer;
+  }
+  .site-nav { display: none; }
+  .site-nav--open { display: grid; flex: 1 0 100%; gap: 0; padding: 12px 0 8px; font-size: 18px; }
+  .site-nav--open a:not(.btn) { padding: 11px 0; border-top: 1px solid var(--rule); }
+  .site-nav--open .btn { margin-top: 12px; }
+  }
 
 /* React version additions */
 .hero--text-only .hero-text { flex-basis: 100%; }
@@ -241,3 +251,91 @@ h3 { font-weight: 700; font-size: 28px; line-height: 1.2; }
 .quotes-title { font-size: 26px; font-weight: 600; margin: 0; }
 .quotes { padding-top: 40px; border-top: 1px solid var(--rule); }
 .quotes blockquote p { font-size: 22px; }
+
+/* Results: one mark for each incident in the "before" number. They go out as you reach them. */
+.results { border-top: 1px solid var(--rule); }
+.results .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px 72px; align-items: center;
+  padding-block: 72px;
+}
+.results p { margin: 0; }
+.results-statement { font-family: var(--font-head); font-weight: 700; font-size: 36px; line-height: 1.15; letter-spacing: -0.015em; max-width: 17em; text-wrap: balance; }
+.results .results-context { margin-top: 14px; font-size: 16px; color: var(--muted); }
+.marks { display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; max-width: 460px; width: 100%; justify-self: end; }
+.mark { aspect-ratio: 1; border-radius: 50%; background: var(--ink); border: 1.5px solid var(--ink); }
+.mark--stays { background: var(--accent); border-color: var(--accent); }
+.marks--clearing .mark:not(.mark--stays) { animation: clear-mark .45s ease-out calc(.5s + var(--turn) * 45ms) forwards; }
+@keyframes clear-mark {
+  35% { transform: scale(1.18); }
+  to { transform: scale(.82); background-color: transparent; border-color: var(--rule-strong); }
+}
+.results-others {
+  grid-column: 1 / -1; list-style: none; margin: 0; padding: 24px 0 0; border-top: 1px solid var(--rule-strong);
+  display: flex; flex-wrap: wrap; gap: 8px 64px; font-family: var(--font-head); font-weight: 600; font-size: 19px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark:not(.mark--stays) { background: transparent; border-color: var(--rule-strong); transform: scale(.82); }
+  .marks--clearing .mark:not(.mark--stays) { animation: none; }
+}
+
+/* Things I make: dark, so the clips are the brightest thing on the page */
+.make { background: var(--ink); color: #F1F4F2; }
+.make > .wrap { padding-block: var(--section); }
+.make .lede { color: #B7C2BE; margin-bottom: 56px; }
+.make a:focus-visible, .make button:focus-visible { outline-color: #fff; }
+.make-text h3 { font-size: 30px; }
+.make-text p { margin: 12px 0 0; color: #D3DBD8; max-width: 32em; }
+.make-text .make-role { margin-top: 4px; font-family: var(--font-head); font-size: 16px; color: #B7C2BE; }
+.make-links { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.btn-light { background: #F1F4F2; color: var(--ink); }
+.btn-light:hover { background: var(--tint); color: var(--ink); }
+.make-link { display: inline-block; padding: 10px 0; font-family: var(--font-head); font-size: 17px; color: #F1F4F2; text-underline-offset: 4px; }
+.make-link:hover { color: #fff; text-decoration-thickness: 2px; }
+.make-item--project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 48px 72px; align-items: center; }
+.make-item--project .clip { order: 1; }
+.make-item--project h3 { font-size: clamp(44px, 6vw, 72px); line-height: 1; letter-spacing: -0.025em; }
+.make-item--project .make-text p { font-size: 20px; margin-top: 24px; }
+.make-item--project .make-links { margin-top: 32px; }
+.channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 48px; margin-top: 88px; }
+.channels .make-text { margin-top: 28px; }
+
+.clip { margin: 0; }
+.clip-frame { position: relative; overflow: hidden; border-radius: var(--radius); background: #0C1218; }
+.clip-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.clip-toggle {
+  position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: rgb(12 18 24 / .78); color: #fff; cursor: pointer;
+}
+.clip-toggle:hover { background: #0C1218; }
+.clip-toggle svg { fill: currentColor; }
+.clip figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; color: #B7C2BE; }
+.clip figcaption a { color: inherit; text-underline-offset: 3px; }
+.clip figcaption a:hover { color: #fff; }
+
+/* Experience summary and quotes */
+.career-summary { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 72px; padding-bottom: 48px; margin-bottom: 40px; border-bottom: 1px solid var(--rule-strong); }
+.career-summary p { margin: 0; max-width: 38em; }
+.career-summary .teams-led-title { font-family: var(--font-head); font-weight: 600; }
+.teams-led { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.roles .role:first-child { padding-top: 0; }
+.quote-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 56px; }
+.quote-list blockquote p { font-size: 20px; }
+.quote-list figure:first-child { grid-column: 1 / -1; max-width: 46em; }
+.quote-list figure:first-child blockquote p { font-size: 30px; line-height: 1.35; color: var(--ink); }
+
+/* Skills line up in the same three columns as the credentials below them */
+.skill-groups, .credentials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+
+@media (max-width: 860px) {
+  .results .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 56px; }
+  .results-statement { font-size: 28px; }
+  .marks { justify-self: start; gap: 10px; max-width: 340px; }
+  .results-others { flex-direction: column; font-size: 17px; }
+  .make-item--project, .channels, .career-summary, .quote-list { grid-template-columns: minmax(0, 1fr); }
+  .make-item--project .clip { order: 0; max-width: 360px; }
+  .make-item--project .make-text p { font-size: 18px; }
+  .channels { margin-top: 72px; }
+  .quote-list figure:first-child blockquote p { font-size: 23px; }
+  .quotes blockquote p { font-size: 20px; }
+}

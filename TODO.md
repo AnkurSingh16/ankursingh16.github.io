@@ -28,11 +28,14 @@ Step-by-step instructions and costs: [Website setup guide](https://claude.ai/art
 
 ## Build later (Claude)
 
+- [ ] Turn on the site chat widget: host the chatbot API, then pass its address to the build step in `deploy.yml` as `VITE_CHAT_API_URL`. The widget is in the code but stays hidden until then.
 - [ ] Commit `package-lock.json` and switch CI to `npm ci` for repeatable installs
 - [ ] Pull the latest Medium posts automatically at build time from the Medium RSS feed
 - [ ] Embed the newsletter signup form directly instead of linking out
 - [ ] Embed the booking calendar on the page
-- [ ] Social share image (Open Graph) so links look good on LinkedIn
+- [x] Social share image (Open Graph) so links look good on LinkedIn
+- [ ] Add Local AI Assistant to `work` in `site.ts` once its security check passes on `main`
+- [ ] Add a Studio Instagram link once the account exists
 - [ ] Privacy-friendly analytics (e.g. Plausible, Umami or Cloudflare Web Analytics)
 - [ ] Blog or notes section hosted on the site itself, cross-posted to Medium with canonical links
 - [ ] Separate pages per offer, with FAQs, for search engines
