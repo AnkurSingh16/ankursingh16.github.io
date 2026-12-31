@@ -138,6 +138,28 @@ export const site: SiteContent = {
       },
     },
     {
+      id: "local-ai-assistant",
+      kind: "project",
+      title: "Local AI Assistant",
+      description:
+        "A general-purpose AI assistant that runs on my own Mac, with no paid API. It answers from a local model, or searches the web when a question needs current information and numbers its sources. Safety checks cover every message and answer, and I measure them against a red-team test set. The code is open source.",
+      links: [
+        {
+          label: "See the code on GitHub",
+          url: "https://github.com/AnkurSingh16/local-ai-assistant",
+        },
+      ],
+      clip: {
+        src: `${import.meta.env.BASE_URL}media/local-ai-assistant.mp4`,
+        poster: `${import.meta.env.BASE_URL}media/local-ai-assistant.jpg`,
+        width: 1280,
+        height: 720,
+        description:
+          "Local AI Assistant explaining what a rate limiter does in three short points",
+        caption: "Answering on my Mac, in real time",
+      },
+    },
+    {
       id: "studio",
       kind: "channel",
       title: "Ankur Pawar Studio",

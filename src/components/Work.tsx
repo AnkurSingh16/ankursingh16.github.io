@@ -26,8 +26,9 @@ export default function Work({ items }: { items: WorkItem[] }) {
 
 function WorkArticle({ item }: { item: WorkItem }) {
   const headingId = `make-${item.id}`;
+  const wide = item.kind === 'project' && item.clip.width > item.clip.height;
   return (
-    <article className={`make-item make-item--${item.kind}`} aria-labelledby={headingId}>
+    <article className={`make-item make-item--${item.kind}${wide ? ' make-item--wide' : ''}`} aria-labelledby={headingId}>
       <ClipPlayer clip={item.clip} name={item.title} />
       <div className="make-text">
         <h3 id={headingId}>{item.title}</h3>
@@ -41,7 +42,7 @@ function WorkArticle({ item }: { item: WorkItem }) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={item.kind === 'channel' ? `${link.label}: ${item.title}` : undefined}
+                aria-label={`${link.label}: ${item.title}`}
               >
                 {link.label}
               </a>
